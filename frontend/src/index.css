@@ -179,7 +179,7 @@ a:hover {
   }
 
   button, a, input, select, textarea {
-    min-height: 44px;
+    min-height: 10px;
   }
 
   input, select, textarea {
