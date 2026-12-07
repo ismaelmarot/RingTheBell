@@ -72,7 +72,7 @@ interface HeaderProps {
   showBack?: boolean;
 }
 
-export function Header({ title, showBack = true }: HeaderProps) {
+export function Header({ title, showBack = false }: HeaderProps) {
   const navigate = useNavigate();
 
   return (

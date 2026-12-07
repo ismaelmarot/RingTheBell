@@ -56,7 +56,7 @@ router.post('/', (req, res) => {
   }
 });
 
-router.post('/:id/respond', (req, res) => {
+router.post('/:id/respond', authMiddleware, (req, res) => {
   const { id } = req.params;
   const { decision, responderId, decisionNote } = req.body ?? {};
 
@@ -79,7 +79,7 @@ router.post('/:id/respond', (req, res) => {
   }
 });
 
-router.post('/:id/finalize', (req, res) => {
+router.post('/:id/finalize', authMiddleware, (req, res) => {
   const { id } = req.params;
   const { finalizerId } = req.body ?? {};
 

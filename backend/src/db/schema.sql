@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS notification (
   read INTEGER DEFAULT 0,
   created_at TEXT NOT NULL,
   FOREIGN KEY (user_id) REFERENCES user (id),
-  FOREIGN KEY (visit_id) REFERENCES visit (id)
+  FOREIGN KEY (visit_id) REFERENCES visit (id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS message (
@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS message (
   content TEXT,
   image_url TEXT,
   created_at TEXT NOT NULL,
-  FOREIGN KEY (visit_id) REFERENCES visit (id)
+  FOREIGN KEY (visit_id) REFERENCES visit (id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS call_log (
@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS call_log (
   duration_seconds INTEGER,
   result TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  FOREIGN KEY (visit_id) REFERENCES visit (id)
+  FOREIGN KEY (visit_id) REFERENCES visit (id) ON DELETE CASCADE
 );
 
 

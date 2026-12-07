@@ -33,7 +33,7 @@ router.get('/', authMiddleware, (req, res) => {
   res.json({ success: true, data: listQrs(installationId) });
 });
 
-router.post('/', authMiddleware, requireRole('ADMIN_PRINCIPAL', 'ADMIN'), async (req, res) => {
+router.post('/', authMiddleware, requireRole('ADMIN_PRINCIPAL', 'ADMIN', 'ENCARGADO'), async (req, res) => {
   const { installationId, unitId, mode } = req.body ?? {};
   if (!installationId || !mode) {
     res.status(400).json({ success: false, error: 'Instalación y modo requeridos' });

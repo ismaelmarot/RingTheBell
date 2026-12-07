@@ -42,10 +42,10 @@ export function createUser(params: {
 
 export function login(params: { email: string; password: string }): {
   token: string;
-  user: { id: string; email: string; role: UserRole };
+  user: { id: string; email: string; role: UserRole; installationId: string };
 } {
-  const user = db.prepare('SELECT * FROM user WHERE email = ?').get(params.email) as
-    | { id: string; email: string; password_hash: string; role: UserRole }
+  const user = db.prepare('SELECT id, installation_id, email, password_hash, role FROM user WHERE email = ?').get(params.email) as
+    | { id: string; installation_id: string; email: string; password_hash: string; role: UserRole }
     | undefined;
 
   if (!user) {
@@ -58,12 +58,12 @@ export function login(params: { email: string; password: string }): {
   }
 
   const token = jwt.sign(
-    { id: user.id, email: user.email, role: user.role, installationId: DEFAULT_INSTALLATION_ID },
+    { id: user.id, email: user.email, role: user.role, installationId: user.installation_id },
     JWT_SECRET,
     { expiresIn: '24h' },
   );
 
-  return { token, user: { id: user.id, email: user.email, role: user.role } };
+  return { token, user: { id: user.id, email: user.email, role: user.role, installationId: user.installation_id } };
 }
 
 export function verifyToken(token: string): {

@@ -3,7 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Header } from '@/components/Header';
 import { createVisit } from '@/services/visits.service';
 import { resolveQr } from '@/services/qr.service';
-import { listUnits } from '@/services/installations.service';
 import type { Unit } from '@/interface';
 import { BellIcon } from '@/components/Icons';
 import {
@@ -46,8 +45,7 @@ export const SelectBell = () => {
         setResolved(data as ResolvedQr);
         const inst = data.installation as { id: string; name: string; type: string } | null;
         if (inst?.id) {
-          const u = await listUnits(inst.id);
-          setUnits(u);
+          setUnits(data.unit ? [data.unit] : []);
         }
       } catch (err) {
         setError((err as Error).message);

@@ -18,8 +18,10 @@ import pushRoutes from './routes/push.routes';
 export const app = express();
 
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }));
 app.use(express.json({ limit: '10mb' }));
+
+app.set('trust proxy', 1);
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 300 });
 app.use(limiter);
@@ -39,3 +41,8 @@ app.use('/api/rtc-config', rtcRoutes);
 app.use('/api/geo', geoRoutes);
 app.use('/api/audit', auditRoutes);
 app.use('/api/push', pushRoutes);
+
+app.use((err: any, req: any, res: any, next: any) => {
+  console.error(err.stack);
+  res.status(500).json({ success: false, error: 'Error interno del servidor' });
+});

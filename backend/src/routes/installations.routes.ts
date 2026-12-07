@@ -26,7 +26,7 @@ router.get('/:id', authMiddleware, (req, res) => {
   res.json({ success: true, data: installation });
 });
 
-router.post('/', authMiddleware, requireRole('ADMIN_PRINCIPAL', 'ADMIN'), (req, res) => {
+router.post('/', authMiddleware, requireRole('ADMIN_PRINCIPAL', 'ADMIN', 'ENCARGADO'), (req, res) => {
   const { name, type } = req.body ?? {};
   if (!name || !type) {
     res.status(400).json({ success: false, error: 'Nombre y tipo requeridos' });

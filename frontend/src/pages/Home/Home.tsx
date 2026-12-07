@@ -34,7 +34,7 @@ export const Home = () => {
 
   return (
     <PageContainer>
-      <Header title="RingTheBell" showBack={true} />
+      <Header title="RingTheBell" showBack={false} />
 
       <QuickActions>
         <QuickActionCard as={Link} to="/resident">
